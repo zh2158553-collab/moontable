@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MoonTable · Support</title>
+<style>body{max-width:720px;margin:auto;padding:6vw 5vw;font:16px/1.65 system-ui;color:#183736;background:#f6f8f6}header{letter-spacing:2px;font-size:13px}button,select,textarea{font:inherit;padding:9px;border:1px solid #adc5be;border-radius:7px;background:white;color:inherit}button{cursor:pointer;background:#154844;color:white}header button{float:right}textarea{width:100%;box-sizing:border-box;margin:12px 0;font-size:14px}article{background:white;border-top:4px solid #52bba4;padding:20px;margin-top:22px}h1{line-height:1.2}h2{font-size:19px}label{display:block;margin:12px 0}small{color:#40615b}</style>
+<header>MOONROAD / MOONTABLE<button id="lang">English</button></header>
+<h1></h1><p></p>
+<label><span></span> <select id="issue"></select></label>
+<article><h2></h2><div id="tip"></div></article>
+<label>OS <select id="os"><option>Windows</option><option>macOS</option></select></label>
+<label>Illustrator <select id="ai"><option>2024</option><option>2025</option><option>2026</option></select></label>
+<textarea rows="6" readonly aria-label="Support request"></textarea><button id="copy"></button><p></p><small></small>
+<script>
+const $=s=>document.querySelector(s),cases=[
+['付款未确认','Payment pending','核对订单回执与扣款状态。暂勿重复购买。若已扣款但没有回执，通过官方订单渠道核查。','Check the receipt and payment status. Do not buy again. If charged without a receipt, contact the official order support channel.'],
+['已付款但无法安装','Paid, cannot install','核对购买时的 Adobe 账号和个人或团队配置文件。在 Creative Cloud 桌面端查看已管理的插件，退出 Illustrator 后重试。请勿打开开发模式。','Check the Adobe account and profile used at checkout. Check your plugins in Creative Cloud desktop, quit Illustrator and retry. Do not enable developer mode.'],
+['导入或排版问题','Import or layout','打开文档，在窗口 → 扩展中找到 MoonTable 3。选择未加密的本地 .xlsx。核对字体、字重、合并范围和全部居中选项。用脱敏副本复现。','Open a document and use Window → Extensions → MoonTable 3. Choose an unencrypted local .xlsx. Check fonts, weights, merges and Center all. Reproduce with sanitized data.'],
+['申请退款','Request a refund','从购买回执进入官方订单支持，说明原因。提交请求后等待正式处理结果。请勿在公开评论中发布订单编号。','Use the official order support link on your receipt. Explain the issue and wait for confirmation. Keep order IDs out of public reviews.'],
+['换机或重装','Reinstall','用购买时的账号和配置文件登录，核实订单和兼容版本，再从 Creative Cloud 管理插件。找不到购买记录时请先核查订单，避免重复付款。','Use the original account and profile. Check the purchase and compatible versions, then manage plugins in Creative Cloud. Resolve missing orders before paying again.']]
+let n=navigator.language.startsWith('zh')?0:1
+function render(){let i=Math.max(0,$('#issue').selectedIndex),t=(a,b)=>n?b:a
+document.documentElement.lang=t('zh','en');$('#lang').textContent=t('English','中文')
+$('h1').textContent=t('MoonTable 帮助中心','MoonTable support')
+$('p').textContent=t('选择遇到的问题，查看建议，并生成一份求助草稿。','Choose an issue for guidance and a support request draft.')
+$('span').textContent=t('遇到的问题','Issue')
+$('#issue').replaceChildren(...cases.map(c=>new Option(c[n])));$('#issue').selectedIndex=i
+$('h2').textContent=cases[i][n];$('#tip').textContent=cases[i][2+n]
+$('textarea').value=['MoonTable • '+cases[i][n],$('#os').value+' / Illustrator '+$('#ai').value,t('插件版本和 Illustrator 完整版本号：','Plugin and Illustrator build numbers: '),t('复现步骤和错误提示：','Steps and exact error: '),t('我已尝试：','Already tried: ')].join('\n')
+$('#copy').textContent=t('复制求助草稿','Copy draft')
+$('button+p').textContent=t('复制后补充信息。技术问题请发往商品页支持邮箱，付款或退款请走订单渠道。','Add details after copying. Use the listing support email for technical issues and order support for billing.')
+$('small').textContent=t('本页不会发送信息。请勿附带原表、JSX、银行卡号、密码或密钥。','Nothing is sent here. Do not attach original files, JSX, payment details, passwords or keys.')}
+$('#lang').onclick=()=>{n=1-n;render()};document.onchange=render
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('textarea').value);$('#copy').textContent=n?'Copied':'已复制'}catch(e){$('textarea').select();$('#copy').textContent='Ctrl / ⌘ + C'}}
+render()
+</script></html>
